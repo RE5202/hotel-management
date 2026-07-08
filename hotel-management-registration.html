@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Hotel Management Program — Registration</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&display=swap');
+
+  :root{
+    --navy:#0d1b2e;
+    --navy-2:#132540;
+    --gold:#c9a24b;
+    --gold-light:#e8cf8a;
+    --cream:#f8f4ea;
+    --maroon:#5c1a1b;
+    --ink:#0d1b2e;
+    --ok:#3f7a4f;
+    --err:#a33636;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.5;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces',serif;
+    letter-spacing:-0.01em;
+  }
+
+  /* ---------- Header / Hero ---------- */
+  .topbar{
+    background:linear-gradient(180deg,var(--navy) 0%, var(--navy-2) 100%);
+    color:var(--cream);
+    padding:14px 24px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border-bottom:3px solid var(--gold);
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Fraunces',serif; font-weight:700; font-size:18px;
+    color:var(--gold-light);
+  }
+  .brand .flame{
+    width:26px;height:26px;border-radius:50%;
+    border:1.5px solid var(--gold);
+    display:flex;align-items:center;justify-content:center;
+    font-size:14px;
+  }
+  .topbar nav a{
+    color:var(--cream); text-decoration:none; margin-left:22px;
+    font-size:14px; font-weight:500; opacity:.85;
+  }
+  .topbar nav a:hover{opacity:1; color:var(--gold-light);}
+
+  .hero{
+    position:relative;
+    background:
+      radial-gradient(1200px 500px at 15% -10%, rgba(201,162,75,0.25), transparent 60%),
+      linear-gradient(180deg, var(--navy) 0%, #0a1524 100%);
+    color:var(--cream);
+    padding:70px 24px 90px;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      repeating-linear-gradient(90deg, rgba(201,162,75,.06) 0 1px, transparent 1px 90px);
+    pointer-events:none;
+  }
+  .hero-inner{max-width:1080px;margin:0 auto;position:relative;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    border:1px solid var(--gold); color:var(--gold-light);
+    padding:6px 14px; border-radius:999px; font-size:12.5px;
+    letter-spacing:.06em; text-transform:uppercase; margin-bottom:22px;
+  }
+  .hero h1{
+    font-size:clamp(36px,6vw,64px);
+    font-weight:900; margin:0 0 14px; line-height:1.02;
+  }
+  .hero h1 span{color:var(--gold-light);}
+  .hero p.lede{
+    max-width:560px; color:#d9d3c2; font-size:17px; margin:0 0 34px;
+  }
+  .hero-cta{
+    display:flex; gap:14px; flex-wrap:wrap;
+  }
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center;
+    padding:14px 26px; border-radius:8px; font-weight:600; font-size:15px;
+    cursor:pointer; border:none; text-decoration:none; transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-gold{
+    background:linear-gradient(180deg,var(--gold-light),var(--gold));
+    color:var(--navy);
+    box-shadow:0 6px 18px rgba(201,162,75,.35);
+  }
+  .btn-gold:hover{transform:translateY(-2px);}
+  .btn-ghost{
+    background:transparent; color:var(--cream); border:1px solid rgba(248,244,234,.4);
+  }
+  .btn-ghost:hover{border-color:var(--gold-light); color:var(--gold-light);}
+
+  .stat-strip{
+    display:flex; gap:36px; margin-top:46px; flex-wrap:wrap;
+  }
+  .stat-strip .stat{border-left:2px solid var(--gold); padding-left:14px;}
+  .stat-strip .stat b{display:block; font-family:'Fraunces',serif; font-size:26px; color:var(--gold-light);}
+  .stat-strip .stat span{font-size:12.5px; color:#c8c2af; text-transform:uppercase; letter-spacing:.05em;}
+
+  /* ---------- Programs ---------- */
+  .section{max-width:1080px; margin:0 auto; padding:64px 24px;}
+  .section-head{margin-bottom:36px;}
+  .section-head .kicker{
+    color:var(--maroon); font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:.08em;
+  }
+  .section-head h2{font-size:clamp(26px,4vw,38px); margin:6px 0 10px;}
+  .section-head p{color:#4b4636; max-width:600px;}
+
+  .program-grid{display:grid; grid-template-columns:1fr 1fr; gap:22px;}
+  @media (max-width:760px){.program-grid{grid-template-columns:1fr;}}
+
+  .keycard{
+    position:relative;
+    background:var(--navy);
+    color:var(--cream);
+    border-radius:16px;
+    padding:28px 26px 24px;
+    border:1px solid rgba(201,162,75,.35);
+    overflow:hidden;
+  }
+  .keycard::before{
+    content:"";
+    position:absolute; top:0; right:0; width:120px; height:120px;
+    background:radial-gradient(circle at top right, rgba(201,162,75,.25), transparent 70%);
+  }
+  .keycard .tag{
+    display:inline-block; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--gold-light); border:1px solid var(--gold); padding:4px 10px; border-radius:999px; margin-bottom:14px;
+  }
+  .keycard h3{font-size:22px; margin:0 0 4px;}
+  .keycard .sub{color:#c8c2af; font-size:13.5px; margin-bottom:18px;}
+  .keycard ul{list-style:none; margin:0 0 20px; padding:0; font-size:14px;}
+  .keycard li{
+    display:flex; justify-content:space-between; gap:10px;
+    padding:9px 0; border-bottom:1px dashed rgba(248,244,234,.15);
+  }
+  .keycard li span:last-child{color:var(--gold-light); font-weight:600; text-align:right;}
+  .keycard .salary{
+    background:rgba(201,162,75,.12);
+    border:1px solid rgba(201,162,75,.4);
+    border-radius:10px; padding:12px 14px; font-size:13.5px;
+  }
+  .keycard .salary b{display:block; font-family:'Fraunces',serif; font-size:19px; color:var(--gold-light);}
+
+  /* ---------- Eligibility ---------- */
+  .eligibility{
+    background:var(--maroon); color:var(--cream);
+    border-radius:16px; padding:28px 30px;
+    display:flex; gap:36px; flex-wrap:wrap; align-items:center;
+  }
+  .eligibility .item{display:flex; align-items:center; gap:10px; font-size:15px; font-weight:600;}
+  .eligibility .item .ico{
+    width:34px;height:34px;border-radius:50%;background:rgba(248,244,234,.15);
+    display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;
+  }
+
+  /* ---------- Partners ---------- */
+  .partners{display:flex; gap:14px; flex-wrap:wrap; margin-top:8px;}
+  .partner-chip{
+    border:1px solid #d8d0b8; background:#fff; padding:10px 18px; border-radius:999px;
+    font-size:13.5px; font-weight:600; color:#5a5238;
+  }
+
+  /* ---------- Registration form ---------- */
+  .form-wrap{
+    background:var(--navy); color:var(--cream);
+    border-radius:20px; padding:44px; position:relative; overflow:hidden;
+  }
+  .form-wrap::before{
+    content:"";
+    position:absolute; inset:0;
+    background:radial-gradient(700px 300px at 90% 0%, rgba(201,162,75,.18), transparent 60%);
+    pointer-events:none;
+  }
+  .form-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px; position:relative;}
+  @media (max-width:700px){.form-grid{grid-template-columns:1fr;}}
+  .field{display:flex; flex-direction:column; gap:6px;}
+  .field.full{grid-column:1/-1;}
+  .field label{font-size:12.5px; text-transform:uppercase; letter-spacing:.05em; color:#c8c2af;}
+  .field input, .field select{
+    background:rgba(248,244,234,.06);
+    border:1px solid rgba(248,244,234,.25);
+    color:var(--cream);
+    padding:12px 14px; border-radius:8px; font-size:14.5px; font-family:'Inter',sans-serif;
+  }
+  .field input::placeholder{color:#8d8a78;}
+  .field input:focus, .field select:focus{
+    outline:none; border-color:var(--gold-light); box-shadow:0 0 0 3px rgba(201,162,75,.2);
+  }
+  .field .err-msg{font-size:12px; color:#f0a5a5; min-height:16px;}
+
+  .program-toggle{display:flex; gap:12px;}
+  .program-toggle label{
+    flex:1; border:1px solid rgba(248,244,234,.25); border-radius:10px; padding:14px;
+    cursor:pointer; font-size:13.5px; display:flex; flex-direction:column; gap:4px;
+    transition:border-color .15s, background .15s;
+  }
+  .program-toggle input{display:none;}
+  .program-toggle b{font-family:'Fraunces',serif; font-size:15px;}
+  .program-toggle small{color:#b9b49f;}
+  .program-toggle input:checked + b, .program-toggle label:has(input:checked){
+    border-color:var(--gold-light); background:rgba(201,162,75,.14);
+  }
+
+  .consent{display:flex; align-items:flex-start; gap:10px; font-size:13px; color:#c8c2af; grid-column:1/-1;}
+  .consent input{margin-top:3px;}
+
+  .submit-row{grid-column:1/-1; display:flex; align-items:center; gap:16px; margin-top:6px; flex-wrap:wrap;}
+  .submit-row .btn{padding:15px 34px;}
+  .form-note{font-size:12.5px; color:#9c9782;}
+
+  .success{
+    display:none; text-align:center; padding:30px 10px; position:relative;
+  }
+  .success .ring{
+    width:64px;height:64px;border-radius:50%;background:var(--gold-light);
+    color:var(--navy); display:flex; align-items:center; justify-content:center;
+    font-size:30px; margin:0 auto 18px; font-weight:700;
+  }
+  .success h3{color:var(--gold-light); font-size:24px; margin:0 0 8px;}
+  .success p{color:#d9d3c2; margin:0 0 4px;}
+  .success .rid{
+    display:inline-block; margin-top:14px; background:rgba(248,244,234,.08);
+    border:1px dashed rgba(201,162,75,.5); padding:10px 20px; border-radius:8px;
+    font-family:'Fraunces',serif; font-size:18px; letter-spacing:.03em; color:var(--gold-light);
+  }
+
+  footer{
+    background:var(--navy); color:#a9a390; text-align:center; padding:26px; font-size:12.5px;
+  }
+  footer a{color:var(--gold-light);}
+
+  .disclaimer{
+    max-width:1080px; margin:0 auto 40px; padding:0 24px;
+  }
+  .disclaimer .box{
+    border:1px solid #d8d0b8; background:#fffdf7; border-radius:12px; padding:18px 20px;
+    font-size:13.5px; color:#5a5238;
+  }
+  .disclaimer .box b{color:var(--maroon);}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand"><span class="flame">🔥</span> Fantasy Foundation</div>
+  <nav>
+    <a href="#programs">Programs</a>
+    <a href="#eligibility">Eligibility</a>
+    <a href="#register">Register</a>
+  </nav>
+</div>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Open to candidates across PAN India</div>
+    <h1>Free Hotel Management<br><span>Learn &amp; Earn</span> at India's Top Hotels</h1>
+    <p class="lede">Paid, on-the-job training in front office, service &amp; housekeeping at partner hotel properties — plus a stipend from day one. Choose the 3-year B.Sc or the 1-year Diploma.</p>
+    <div class="hero-cta">
+      <a href="#register" class="btn btn-gold">Reserve my seat →</a>
+      <a href="#programs" class="btn btn-ghost">See the programs</a>
+    </div>
+    <div class="stat-strip">
+      <div class="stat"><b>₹10K–14K</b><span>Monthly stipend</span></div>
+      <div class="stat"><b id="regCount">0</b><span>Students registered</span></div>
+      <div class="stat"><b>18–26</b><span>Eligible age range</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="programs">
+  <div class="section-head">
+    <div class="kicker">Choose your track</div>
+    <h2>Two paths, one hotel career</h2>
+    <p>Both programs include on-the-job training (OJT) at hotel premises, free meals and accommodation, and job placement assistance on completion.</p>
+  </div>
+
+  <div class="program-grid">
+    <div class="keycard">
+      <span class="tag">Program A</span>
+      <h3>B.Sc in Hotel Management</h3>
+      <div class="sub">3-year degree · Front office, servicing, housekeeping</div>
+      <ul>
+        <li><span>Year 1 stipend</span><span>₹10,000/mo</span></li>
+        <li><span>Year 2 stipend</span><span>₹12,500/mo</span></li>
+        <li><span>Year 3 stipend</span><span>₹14,000/mo</span></li>
+        <li><span>Course fee (deducted)</span><span>₹4,500/mo</span></li>
+      </ul>
+      <div class="salary">Estimated salary post-course<b>₹25,000/month</b></div>
+    </div>
+
+    <div class="keycard">
+      <span class="tag">Program B</span>
+      <h3>Diploma in Hotel Management</h3>
+      <div class="sub">1-year diploma · Front office, servicing, product, housekeeping</div>
+      <ul>
+        <li><span>Monthly stipend</span><span>₹10,000/mo</span></li>
+        <li><span>Course fee (deducted)</span><span>₹4,500/mo</span></li>
+        <li><span>Duration</span><span>12 months</span></li>
+        <li><span>Certification</span><span>Centurian / Orchid Univ.</span></li>
+      </ul>
+      <div class="salary">Estimated salary post-course<b>₹18,000–22,000/month</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="eligibility">
+  <div class="section-head">
+    <div class="kicker">Who can apply</div>
+    <h2>Eligibility criteria</h2>
+  </div>
+  <div class="eligibility">
+    <div class="item"><span class="ico">🎓</span> 12th Pass</div>
+    <div class="item"><span class="ico">🎂</span> Age 18–26</div>
+    <div class="item"><span class="ico">⚥</span> Male / Female</div>
+    <div class="item"><span class="ico">📍</span> PAN India applicants</div>
+  </div>
+
+  <div class="section-head" style="margin-top:44px;">
+    <div class="kicker">Training partners</div>
+    <h2>Learn on the floor of India's top hotels</h2>
+  </div>
+  <div class="partners">
+    <span class="partner-chip">JW Marriott</span>
+    <span class="partner-chip">Hyatt</span>
+    <span class="partner-chip">ITC Hotels</span>
+    <span class="partner-chip">Holiday Inn Express</span>
+    <span class="partner-chip">ITC Sonar Bangla</span>
+  </div>
+</section>
+
+<section class="section" id="register">
+  <div class="section-head">
+    <div class="kicker">Last step</div>
+    <h2>Register for the program</h2>
+    <p>Fill in your details below. Our team will contact you to verify eligibility and confirm your seat.</p>
+  </div>
+
+  <div class="form-wrap">
+    <form id="regForm" class="form-grid" novalidate>
+      <div class="field">
+        <label for="name">Full name</label>
+        <input type="text" id="name" placeholder="As per ID proof" required>
+        <div class="err-msg" data-for="name"></div>
+      </div>
+      <div class="field">
+        <label for="dob">Date of birth</label>
+        <input type="date" id="dob" required>
+        <div class="err-msg" data-for="dob"></div>
+      </div>
+      <div class="field">
+        <label for="gender">Gender</label>
+        <select id="gender" required>
+          <option value="">Select</option>
+          <option>Male</option>
+          <option>Female</option>
+          <option>Other</option>
+        </select>
+        <div class="err-msg" data-for="gender"></div>
+      </div>
+      <div class="field">
+        <label for="phone">Mobile number</label>
+        <input type="tel" id="phone" placeholder="10-digit mobile number" required>
+        <div class="err-msg" data-for="phone"></div>
+      </div>
+      <div class="field">
+        <label for="email">Email address</label>
+        <input type="email" id="email" placeholder="you@example.com" required>
+        <div class="err-msg" data-for="email"></div>
+      </div>
+      <div class="field">
+        <label for="city">City &amp; state</label>
+        <input type="text" id="city" placeholder="e.g. Bengaluru, Karnataka" required>
+        <div class="err-msg" data-for="city"></div>
+      </div>
+
+      <div class="field full">
+        <label>Preferred program</label>
+        <div class="program-toggle">
+          <label><input type="radio" name="program" value="A" checked> <b>Program A</b><small>B.Sc, 3 years</small></label>
+          <label><input type="radio" name="program" value="B"> <b>Program B</b><small>Diploma, 1 year</small></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="hotel">Preferred training hotel</label>
+        <select id="hotel">
+          <option value="No preference">No preference</option>
+          <option>JW Marriott</option>
+          <option>Hyatt</option>
+          <option>ITC Hotels</option>
+          <option>Holiday Inn Express</option>
+          <option>ITC Sonar Bangla</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="qual">12th pass — board / year</label>
+        <input type="text" id="qual" placeholder="e.g. CBSE, 2024" required>
+        <div class="err-msg" data-for="qual"></div>
+      </div>
+
+      <label class="consent">
+        <input type="checkbox" id="consent" required>
+        <span>I confirm the details above are accurate and I meet the 12th-pass, 18–26 age eligibility criteria. I understand a monthly course fee of ₹4,500 is deducted from my stipend.</span>
+      </label>
+
+      <div class="submit-row">
+        <button type="submit" class="btn btn-gold">Submit registration</button>
+        <span class="form-note">No payment is collected on this form.</span>
+      </div>
+    </form>
+
+    <div class="success" id="successBox">
+      <div class="ring">✓</div>
+      <h3>You're registered!</h3>
+      <p id="successName"></p>
+      <p>Our admissions team will call you within 3–5 working days to verify details.</p>
+      <div class="rid" id="regId"></div>
+      <div style="margin-top:22px;">
+        <button class="btn btn-ghost" onclick="resetForm()">Register another student</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="disclaimer">
+  <div class="box">
+    <b>Before you register:</b> verify this program's affiliation with the named hotels and universities directly with those organizations, and never pay an upfront "registration" or "security" deposit before receiving a signed agreement covering stipend, fee deductions and placement terms.
+  </div>
+</div>
+
+<footer>
+  © Fantasy Foundation · Free Hotel Management Program · Registrations reviewed manually before confirmation
+</footer>
+
+<script>
+async function refreshCount(){
+  try{
+    const res = await window.storage.list('reg:', true);
+    const count = res && res.keys ? res.keys.length : 0;
+    document.getElementById('regCount').textContent = count;
+  }catch(e){
+    document.getElementById('regCount').textContent = '0';
+  }
+}
+refreshCount();
+
+function validators(){
+  return {
+    name: v => v.trim().length >= 3 ? '' : 'Enter your full name',
+    dob: v => {
+      if(!v) return 'Select your date of birth';
+      const age = ageFromDob(v);
+      if(age < 18 || age > 26) return 'Age must be between 18 and 26';
+      return '';
+    },
+    gender: v => v ? '' : 'Select a gender',
+    phone: v => /^[6-9]\d{9}$/.test(v.trim()) ? '' : 'Enter a valid 10-digit mobile number',
+    email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : 'Enter a valid email address',
+    city: v => v.trim().length >= 2 ? '' : 'Enter your city and state',
+    qual: v => v.trim().length >= 2 ? '' : 'Enter board and year of passing'
+  };
+}
+
+function ageFromDob(dobStr){
+  const dob = new Date(dobStr);
+  const today = new Date();
+  let age = today.getFullYear() - dob.getFullYear();
+  const m = today.getMonth() - dob.getMonth();
+  if(m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
+  return age;
+}
+
+document.getElementById('regForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+  const rules = validators();
+  let valid = true;
+  const values = {};
+
+  ['name','dob','gender','phone','email','city','qual'].forEach(id => {
+    const el = document.getElementById(id);
+    const msg = rules[id](el.value);
+    const errEl = document.querySelector('.err-msg[data-for="'+id+'"]');
+    errEl.textContent = msg;
+    if(msg) valid = false;
+    values[id] = el.value;
+  });
+
+  const consent = document.getElementById('consent').checked;
+  if(!consent){
+    valid = false;
+    alert('Please confirm the eligibility checkbox before submitting.');
+  }
+
+  if(!valid) return;
+
+  const program = document.querySelector('input[name="program"]:checked').value;
+  const hotel = document.getElementById('hotel').value;
+
+  const regId = 'HM-' + Date.now().toString(36).toUpperCase();
+  const record = {
+    regId,
+    name: values.name,
+    dob: values.dob,
+    age: ageFromDob(values.dob),
+    gender: values.gender,
+    phone: values.phone,
+    email: values.email,
+    city: values.city,
+    qualification: values.qual,
+    program,
+    hotel,
+    submittedAt: new Date().toISOString()
+  };
+
+  const submitBtn = e.target.querySelector('button[type="submit"]');
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Submitting…';
+
+  try{
+    await window.storage.set('reg:' + regId, JSON.stringify(record), true);
+    document.getElementById('regForm').style.display = 'none';
+    document.getElementById('successBox').style.display = 'block';
+    document.getElementById('successName').textContent = 'Thanks, ' + values.name + '. Your seat request for Program ' + program + ' has been recorded.';
+    document.getElementById('regId').textContent = regId;
+    refreshCount();
+  }catch(err){
+    alert('Something went wrong saving your registration. Please try again.');
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Submit registration';
+  }
+});
+
+function resetForm(){
+  document.getElementById('regForm').reset();
+  document.getElementById('regForm').style.display = 'grid';
+  document.getElementById('successBox').style.display = 'none';
+  document.querySelectorAll('.err-msg').forEach(e => e.textContent = '');
+}
+</script>
+
+</body>
+</html>
